@@ -1,165 +1,169 @@
 # Student Management System
 
-This is a website made using Java, Spring Boot, Thymeleaf, and MySQL.
-
-This website helps us manage student details easily. We can add new students, see their details, change their information, and delete student records.
-
-## About the Project
-
-The Student Management System is a project made to store student information.
-
-We do not need to write student details in a notebook. We can save all the details on a computer using this website.
-
-The project uses Java and Spring Boot to run the website. MySQL is used to save student information.
-
-## Technologies Used
-
-| Technology | What It Does |
-|---|---|
-| Java 21 | Used to make the project. |
-| Spring Boot | Helps run the website. |
-| Spring MVC | Connects different parts of the website. |
-| Thymeleaf | Helps show information on web pages. |
-| Spring Data JPA | Helps save and find student details. |
-| Hibernate | Helps Java work with the database. |
-| MySQL | Stores student details. |
-| Maven | Helps manage project files. |
-| HTML & CSS | Used to make the website look good. |
+A RESTful backend API built with **Java 21**, **Spring Boot**, **Spring Data JPA**, **Spring Security**, **Bean Validation**, and **MySQL** for managing students and their enrolled courses.
 
 ## Features
 
-- **Add Students:** Add details of new students.
-- **View Students:** See the list of students.
-- **Update Details:** Change student information.
-- **Delete Students:** Remove student details.
-- **Save Information:** Store student details in MySQL.
-- **Easy to Use:** Manage everything through a website.
-- **Check Information:** Check the details entered by users.
+- **Student CRUD:** Create, retrieve, update, and delete student records.
+- **Course Enrollment:** Assign courses to students and list all courses.
+- **Pagination, Sorting & Search:** Paginate student results, sort by name, and search by exact name, partial name, or email.
+- **Input Validation & Global Error Handling:** Validates request payloads (`@NotBlank`, `@Email`, `@Positive`) and returns structured `400 Bad Request` field error responses.
+- **HTTP Basic Security:** Public `/hello` health-check endpoint with HTTP Basic authentication protecting all other endpoints.
+- **Standalone Test Suite:** Integration tests run against an in-memory H2 database without requiring a live MySQL instance.
 
-## How Does It Work?
+## Technologies Used
 
-The project has different parts:
+| Technology | Purpose |
+|---|---|
+| Java 21 | Core programming language |
+| Spring Boot | Application framework |
+| Spring Web MVC | REST API controllers |
+| Spring Data JPA & Hibernate | ORM and database persistence |
+| Spring Security | HTTP Basic authentication |
+| Jakarta Validation | Request payload validation |
+| MySQL | Production/development relational database |
+| H2 Database | In-memory database for automated tests |
+| Maven | Build and dependency management |
 
-1. **Controller:** Takes requests from the website.
-2. **Service:** Does the main work of the project.
-3. **Repository:** Saves and finds student details.
-4. **Entity:** Tells the computer what student details to store.
-5. **View:** Shows the website pages.
-
-## Project Folder Structure
+## Project Structure
 
 ```text
-student-management/
-│
+EJ-Lab/
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   │   └── com/example/ucs067/studentmanagement/
-│   │   │       ├── controller/
-│   │   │       ├── service/
-│   │   │       ├── repository/
-│   │   │       ├── entity/
-│   │   │       └── StudentManagementApplication.java
-│   │   │
+│   │   ├── java/com/example/ucs067/studentmanagement/
+│   │   │   ├── config/
+│   │   │   │   └── SecurityConfig.java
+│   │   │   ├── controller/
+│   │   │   │   └── HelloController.java
+│   │   │   ├── exception/
+│   │   │   │   └── GlobalExceptionHandler.java
+│   │   │   ├── repository/
+│   │   │   │   ├── CourseRepository.java
+│   │   │   │   └── StudentRepository.java
+│   │   │   ├── Course.java
+│   │   │   ├── Student.java
+│   │   │   └── StudentManagementApplication.java
 │   │   └── resources/
-│   │       ├── templates/
-│   │       ├── static/
 │   │       └── application.properties
-│   │
 │   └── test/
-│
+│       ├── java/com/example/ucs067/studentmanagement/
+│       │   └── StudentManagementApplicationTests.java
+│       └── resources/
+│           └── application.properties
 ├── pom.xml
 ├── mvnw
 ├── mvnw.cmd
 └── README.md
 ```
 
-## Things Needed to Run This Project
+## Prerequisites
 
-Install these programs first:
-
-- Java JDK 21
-- MySQL Server
-- IntelliJ IDEA or VS Code
+- Java JDK 21+
+- MySQL Server (for running the application locally)
 - Git
 
-## How to Run the Project
+## Getting Started
 
-### Step 1: Download the Project
-
-Open the terminal and type:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Anmol11004singh/student-management.git
+git clone https://github.com/freeza-dbz/EJ-Lab.git
+cd EJ-Lab
 ```
 
-### Step 2: Open the Project
-
-Open the downloaded folder in IntelliJ IDEA or VS Code.
-
-### Step 3: Create a Database
+### 2. Create the MySQL Database
 
 Open MySQL and run:
 
 ```sql
-CREATE DATABASE student_management;
+CREATE DATABASE studentdb;
 ```
 
-### Step 4: Connect the Database
+### 3. Configure Database & Auth Credentials
 
-Open the `application.properties` file.
-
-Add your MySQL username and password:
+[application.properties](src/main/resources/application.properties) defaults to port `8081` and supports environment variables:
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/student_management
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
-
+spring.application.name=student-management
+server.port=8081
+spring.datasource.url=jdbc:mysql://localhost:3306/studentdb
+spring.datasource.username=${DB_USERNAME:root}
+spring.datasource.password=${DB_PASSWORD:your_mysql_password}
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
+spring.security.user.name=${APP_USERNAME:admin}
+spring.security.user.password=${APP_PASSWORD:admin123}
 ```
 
-Replace the username and password with your own details.
+Set `DB_USERNAME` and `DB_PASSWORD` in your environment (or edit `src/main/resources/application.properties` locally before running).
 
-### Step 5: Start the Project
-
-Open the terminal and type:
+### 4. Run the Application
 
 ```bash
-mvnw.cmd spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
-You can also start the project by running `StudentManagementApplication.java`.
+On Linux/macOS:
 
-### Step 6: Open the Website
+```bash
+./mvnw spring-boot:run
+```
 
-Open your browser and visit:
+The API will be available at `http://localhost:8081`.
 
-http://localhost:8080
+### 5. Run Tests
 
-Now you can use the Student Management System!
+The test suite uses an in-memory H2 database configured in `src/test/resources/application.properties`:
 
-## Screenshots
+```bash
+.\mvnw.cmd test
+```
 
-Add pictures of your website here so that people can see how it looks.
+## API Endpoints
 
-## Future Improvements
+All endpoints except `GET /hello` require HTTP Basic authentication (default: `admin` / `admin123`).
 
-In the future, we can add:
+| Method | Endpoint | Auth Required | Description |
+|---|---|---|---|
+| `GET` | `/hello` | No | Health check message |
+| `GET` | `/student` | Yes | Sample student object |
+| `GET` | `/students` | Yes | List all students |
+| `GET` | `/students/{id}` | Yes | Get student by ID |
+| `GET` | `/students/page` | Yes | Paginated list of students |
+| `GET` | `/students/sort/name` | Yes | List students sorted by name |
+| `GET` | `/students/search/name/{name}` | Yes | Search students by exact name |
+| `GET` | `/students/search/name/contains/{keyword}` | Yes | Search students by name substring |
+| `GET` | `/students/search/email/{email}` | Yes | Search students by email |
+| `POST` | `/students` | Yes | Create a new student |
+| `PUT` | `/students/{id}` | Yes | Update an existing student |
+| `DELETE` | `/students/{id}` | Yes | Delete a student |
+| `GET` | `/courses` | Yes | List all courses |
+| `POST` | `/students/{studentId}/courses` | Yes | Add a course to a student |
 
-- A better website design.
-- A search option to find students.
-- Login and signup options.
-- More ways to arrange student details.
-- Put the website online so everyone can use it.
+### Example Requests
+
+```bash
+# Public endpoint
+curl http://localhost:8081/hello
+
+# Create a student (authenticated)
+curl -u admin:admin123 -X POST http://localhost:8081/students \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Anmol Singh","email":"anmol@example.com"}'
+
+# Update a student
+curl -u admin:admin123 -X PUT http://localhost:8081/students/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Anmol Singh","email":"anmol.singh@example.com"}'
+```
 
 ## Author
 
 **Anmol Singh**
 
-GitHub: [@Anmol11004singh](https://github.com/Anmol11004singh)
+GitHub: [@freeza-dbz](https://github.com/freeza-dbz)
 
 ## License
 
-This project is made for learning and practice.
+This project is created for academic lab practice and learning.

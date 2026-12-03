@@ -1,165 +1,64 @@
-# Student Management System
+# 🎓 Student Management System
 
-This is a website made using Java, Spring Boot, Thymeleaf, and MySQL.
+A full-stack web application built with **Java 21**, **Spring Boot**, **Thymeleaf**, and **MySQL** to digitize and streamline student record management. Designed around a clean layered architecture, this application replaces manual record-keeping with a fast, reliable CRUD (Create, Read, Update, Delete) web interface.
 
-This website helps us manage student details easily. We can add new students, see their details, change their information, and delete student records.
+---
 
-## About the Project
+## 📌 Project Overview
 
-The Student Management System is a project made to store student information.
+Managing student records on paper or scattered spreadsheets is slow and error-prone. The **Student Management System** provides a centralized dashboard where administrators or faculty can seamlessly register new students, view enrolled records, update existing details, and remove outdated entries—all backed by persistent storage in a relational MySQL database.
 
-We do not need to write student details in a notebook. We can save all the details on a computer using this website.
+---
 
-The project uses Java and Spring Boot to run the website. MySQL is used to save student information.
+## ✨ Key Features
 
-## Technologies Used
+- **Add New Students:** Register students with validated form inputs through an intuitive web interface.
+- **View All Students:** Display a structured, real-time list of all registered students fetched directly from MySQL.
+- **Edit Student Details:** Modify and update existing student records without duplicating entries.
+- **Delete Records:** Safely remove student records from the database with a single click.
+- **Input Validation:** Prevents incomplete or invalid data from being submitted.
+- **Persistent Storage:** Automatically maps Java objects to database tables using Hibernate and Spring Data JPA.
 
-| Technology | What It Does |
-|---|---|
-| Java 21 | Used to make the project. |
-| Spring Boot | Helps run the website. |
-| Spring MVC | Connects different parts of the website. |
-| Thymeleaf | Helps show information on web pages. |
-| Spring Data JPA | Helps save and find student details. |
-| Hibernate | Helps Java work with the database. |
-| MySQL | Stores student details. |
-| Maven | Helps manage project files. |
-| HTML & CSS | Used to make the website look good. |
+---
 
-## Features
+## 🛠️ Tech Stack
 
-- **Add Students:** Add details of new students.
-- **View Students:** See the list of students.
-- **Update Details:** Change student information.
-- **Delete Students:** Remove student details.
-- **Save Information:** Store student details in MySQL.
-- **Easy to Use:** Manage everything through a website.
-- **Check Information:** Check the details entered by users.
+| Layer | Technology | Role in the Project |
+| :--- | :--- | :--- |
+| **Language** | Java 21 | Core backend programming language |
+| **Framework** | Spring Boot & Spring MVC | Application setup, routing, and request handling |
+| **Frontend** | Thymeleaf, HTML5, CSS3 | Server-side rendering of dynamic web pages |
+| **ORM & Data** | Spring Data JPA & Hibernate | Object-Relational Mapping (ORM) and database queries |
+| **Database** | MySQL | Relational database for persistent storage |
+| **Build Tool** | Maven | Dependency management and project build automation |
 
-## How Does It Work?
+---
 
-The project has different parts:
+## 🏗️ System Architecture & Folder Structure
 
-1. **Controller:** Takes requests from the website.
-2. **Service:** Does the main work of the project.
-3. **Repository:** Saves and finds student details.
-4. **Entity:** Tells the computer what student details to store.
-5. **View:** Shows the website pages.
+The project follows the **MVC (Model-View-Controller)** and **Layered Architecture** patterns to keep business logic separate from the user interface and database operations:
 
-## Project Folder Structure
+1. **Entity (Model):** Defines the `Student` data structure and maps it to a MySQL table.
+2. **Repository:** Interfaces with the database using Spring Data JPA to execute CRUD operations.
+3. **Service:** Contains the core business logic and acts as a bridge between the controller and repository.
+4. **Controller:** Handles incoming HTTP requests (`GET`, `POST`) and routes data to the appropriate views.
+5. **View (Thymeleaf):** Renders dynamic HTML pages with data supplied by the controller.
 
 ```text
 student-management/
-│
 ├── src/
 │   ├── main/
-│   │   ├── java/
-│   │   │   └── com/example/ucs067/studentmanagement/
-│   │   │       ├── controller/
-│   │   │       ├── service/
-│   │   │       ├── repository/
-│   │   │       ├── entity/
-│   │   │       └── StudentManagementApplication.java
-│   │   │
+│   │   ├── java/com/example/ucs067/studentmanagement/
+│   │   │   ├── controller/       # Handles web requests and page routing
+│   │   │   ├── service/          # Business logic implementation
+│   │   │   ├── repository/       # JPA interfaces for MySQL communication
+│   │   │   ├── entity/           # Student model & database table mapping
+│   │   │   └── StudentManagementApplication.java
 │   │   └── resources/
-│   │       ├── templates/
-│   │       ├── static/
+│   │       ├── templates/        # Thymeleaf HTML templates
+│   │       ├── static/           # CSS stylesheets and static assets
 │   │       └── application.properties
-│   │
-│   └── test/
-│
-├── pom.xml
-├── mvnw
-├── mvnw.cmd
+│   └── test/                     # Unit and integration tests
+├── pom.xml                       # Maven dependencies and build configuration
+├── mvnw & mvnw.cmd               # Maven wrapper scripts
 └── README.md
-```
-
-## Things Needed to Run This Project
-
-Install these programs first:
-
-- Java JDK 21
-- MySQL Server
-- IntelliJ IDEA or VS Code
-- Git
-
-## How to Run the Project
-
-### Step 1: Download the Project
-
-Open the terminal and type:
-
-```bash
-git clone https://github.com/Anmol11004singh/student-management.git
-```
-
-### Step 2: Open the Project
-
-Open the downloaded folder in IntelliJ IDEA or VS Code.
-
-### Step 3: Create a Database
-
-Open MySQL and run:
-
-```sql
-CREATE DATABASE student_management;
-```
-
-### Step 4: Connect the Database
-
-Open the `application.properties` file.
-
-Add your MySQL username and password:
-
-```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/student_management
-spring.datasource.username=YOUR_USERNAME
-spring.datasource.password=YOUR_PASSWORD
-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
-```
-
-Replace the username and password with your own details.
-
-### Step 5: Start the Project
-
-Open the terminal and type:
-
-```bash
-mvnw.cmd spring-boot:run
-```
-
-You can also start the project by running `StudentManagementApplication.java`.
-
-### Step 6: Open the Website
-
-Open your browser and visit:
-
-http://localhost:8080
-
-Now you can use the Student Management System!
-
-## Screenshots
-
-Add pictures of your website here so that people can see how it looks.
-
-## Future Improvements
-
-In the future, we can add:
-
-- A better website design.
-- A search option to find students.
-- Login and signup options.
-- More ways to arrange student details.
-- Put the website online so everyone can use it.
-
-## Author
-
-**Anmol Singh**
-
-GitHub: [@Anmol11004singh](https://github.com/Anmol11004singh)
-
-## License
-
-This project is made for learning and practice.
